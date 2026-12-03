@@ -48,7 +48,11 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
     python -m venv .venv
     if ($LASTEXITCODE -ne 0) { throw "Could not create the Python environment. Python 3.11+ is required." }
 }
-& .venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check -e ".[dev]"
+# constraints.txt holds the exact versions tested on Python 3.13. Other versions get the newest that fit pyproject.toml.
+$pinned = @()
+& .venv\Scripts\python.exe -c "import sys; sys.exit(sys.version_info[:2] != (3, 13))"
+if ($LASTEXITCODE -eq 0) { $pinned = @("-c", "constraints.txt") }
+& .venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check -e ".[dev]" @pinned
 if ($LASTEXITCODE -ne 0) { throw "Python install failed" }
 & .venv\Scripts\agent.exe index
 if ($LASTEXITCODE -ne 0) { throw "Indexing the knowledge folder failed" }

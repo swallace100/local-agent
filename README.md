@@ -422,7 +422,9 @@ A good way to improve the agent over time:
 2. Change a prompt, a limit, or a tool.
 3. Run `agent eval` and compare the result with the history.
 
-Run `.venv\Scripts\python -m pytest` for the unit tests. They use a scripted model, so they don't need the GPU.
+Run `.venv\Scripts\python -m pytest` for the unit tests. They use a scripted model, so they don't need the GPU. GitHub runs them, and the web tools' tests, on every pull request.
+
+On Python 3.13, setup installs the exact package versions in [constraints.txt](constraints.txt), the ones the agent was tested with. To move to newer versions, upgrade them in `.venv`, run the tests and `agent eval`, then regenerate the file with `.venv\Scripts\python -m pip freeze --exclude-editable` and keep its header. SearXNG is pinned the same way in [docker-compose.yml](docker-compose.yml). `agent --version` shows which version you're running.
 
 ## Customizing
 

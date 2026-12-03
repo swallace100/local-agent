@@ -10,6 +10,7 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
+from agent import __version__
 from agent.config import Settings
 from agent.jobs import MODES, Queue, run_queue, schedule, scheduled_time, unschedule
 from agent.memory import Memory
@@ -207,6 +208,7 @@ def _queue_command(settings: Settings, args) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="agent", description="Unattended local agent")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
 
     run = commands.add_parser("run", help="Run a task")
