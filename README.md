@@ -16,7 +16,7 @@ Both use [Ollama](https://ollama.com) to run Qwen 3.5 9B locally, and a self-hos
 
 ## Setup
 
-You need Docker Desktop, Node.js, Python 3.11 or later, and Ollama (`winget install Ollama.Ollama`). Start Docker Desktop, then run:
+You need Docker Desktop, Node.js, Python 3.13 or later, and Ollama (`winget install Ollama.Ollama`). Start Docker Desktop, then run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
@@ -422,7 +422,9 @@ A good way to improve the agent over time:
 2. Change a prompt, a limit, or a tool.
 3. Run `agent eval` and compare the result with the history.
 
-Run `.venv\Scripts\python -m pytest` for the unit tests. They use a scripted model, so they don't need the GPU.
+Run `.venv\Scripts\python -m pytest` for the unit tests. They use a scripted model, so they don't need the GPU. GitHub runs them, and the web tools' tests, on every pull request.
+
+Setup installs the exact package versions in [constraints.txt](constraints.txt), the ones the agent was tested with. To move to newer versions, upgrade them in `.venv`, run the tests and `agent eval`, then regenerate the file with `.venv\Scripts\python -m pip freeze --exclude-editable` and keep its header. SearXNG is pinned the same way in [docker-compose.yml](docker-compose.yml). `agent --version` shows which version you're running.
 
 ## Customizing
 

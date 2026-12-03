@@ -335,7 +335,7 @@ async def test_replies_to_its_own_posts_are_answered_first_and_marked_read(setti
 def test_numbers_are_found_in_a_puzzle_by_code():
     from agent.outbox import numbers_in, reading_checks_out
 
-    real = "A] LoBsTeR~ SwImS/ aT- ThIr^rTy <MeTeRs> PeR| MiNuTe, Um~ BuT/ SlOwS- bY^ SeVeN {MeTeRs}, WhAt\ Is~ ThE- NeW/ VeLaWcItEe?"
+    real = r"A] LoBsTeR~ SwImS/ aT- ThIr^rTy <MeTeRs> PeR| MiNuTe, Um~ BuT/ SlOwS- bY^ SeVeN {MeTeRs}, WhAt\ Is~ ThE- NeW/ VeLaWcItEe?"
     assert numbers_in(real) == [30, 7]
     assert numbers_in(CHALLENGE) == [20, 5]
     assert numbers_in("tW]eNn-Tyy tHr^eE cLaWs aNd/ oNe hUn-DrEd fI[vE sHeLlS") == [23, 105]

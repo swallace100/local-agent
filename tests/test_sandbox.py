@@ -1,4 +1,4 @@
-"""Runs real containers to confirm the sandbox's limits. Skipped if Docker isn't running."""
+"""Runs real containers to confirm the sandbox's limits. Skipped unless Docker is running Linux containers."""
 
 import subprocess
 from dataclasses import replace
@@ -8,8 +8,16 @@ import pytest
 from agent.config import Settings
 from agent.tools import command_tool
 
-docker_running = subprocess.run(["docker", "info"], capture_output=True).returncode == 0
-pytestmark = pytest.mark.skipif(not docker_running, reason="Docker isn't running")
+def _docker_runs_linux() -> bool:
+    try:
+        info = subprocess.run(["docker", "info", "--format", "{{.OSType}}"], capture_output=True, text=True)
+    except FileNotFoundError:
+        return False
+    # Windows-container Docker (as on GitHub's Windows runners) can't run the Linux sandbox image.
+    return info.returncode == 0 and info.stdout.strip() == "linux"
+
+
+pytestmark = pytest.mark.skipif(not _docker_runs_linux(), reason="Docker isn't running with Linux containers")
 
 
 async def run(tmp_path, command, timeout=60):
