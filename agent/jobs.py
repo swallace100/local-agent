@@ -200,9 +200,10 @@ def schedule(settings: Settings, at: str, task_name: str = SCHEDULED_TASK) -> No
         raise SystemExit("Give the time as hours and minutes on a 24-hour clock, such as 02:00.")
     program = Path(sys.executable).with_name("agent.exe")
     log = settings.data_dir / "queue.log"
+    arguments = f'queue run --log "{log}"'
     script = (
         f"$action = New-ScheduledTaskAction -Execute {_quoted(program)} "
-        f"-Argument {_quoted(f'queue run --log \"{log}\"')} -WorkingDirectory {_quoted(ROOT)}; "
+        f"-Argument {_quoted(arguments)} -WorkingDirectory {_quoted(ROOT)}; "
         f"$trigger = New-ScheduledTaskTrigger -Daily -At {_quoted(at)}; "
         "$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun "
         "-ExecutionTimeLimit (New-TimeSpan -Hours 8); "

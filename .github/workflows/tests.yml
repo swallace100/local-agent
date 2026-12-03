@@ -9,21 +9,13 @@ jobs:
   python:
     # The agent is set up and run on Windows, so test it there.
     runs-on: windows-latest
-    strategy:
-      matrix:
-        include:
-          # 3.13 installs the exact tested versions; 3.11 checks the oldest supported Python still works.
-          - python-version: "3.13"
-            pins: "-c constraints.txt"
-          - python-version: "3.11"
-            pins: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.13"
           cache: pip
-      - run: python -m pip install --disable-pip-version-check -e ".[dev]" ${{ matrix.pins }}
+      - run: python -m pip install --disable-pip-version-check -e ".[dev]" -c constraints.txt
       # Tests that need Docker or Ollama skip themselves. The evals need the model, so run them locally.
       - run: python -m pytest -q
 

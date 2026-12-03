@@ -1,4 +1,4 @@
-# Exact versions the agent was tested with, on Python 3.13. setup.ps1 and CI use these on 3.13 only.
+# Exact versions the agent was tested with. setup.ps1 and CI install with these.
 # To update: upgrade in .venv, run the tests and evals, then
 #   .venv\Scripts\python -m pip freeze --exclude-editable > constraints.txt  (and put this header back)
 aiofile==3.12.3
